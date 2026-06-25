@@ -1,0 +1,43 @@
+<%- include('includes/header', { title: 'Yaaron Chat' }) %>
+
+    <h2>Your conversations</h3>
+    <% if (messages && messages.length > 0) { %>
+        <div class="toast"><%= messages[0] %></div>
+    <% } %>
+
+    <% if (chats.length === 0) { %>
+    <div class="empty-state">
+        <p class="empty-icon">💬</p>
+        <h3>No chats yet</h3>
+        <p>Start a conversation with someone!</p>
+        <a href="/chats/new" class="nav-new-btn">+ Start a new chat</a>
+    </div>
+    <% } else { %>
+        <div class="chats-list">
+            <% for (const chat of chats) { %>
+                <div class="chat-box">
+                    <div class="chat-meta">
+                        <span class="chat-from"><%= chat.from %></span>
+                        <span class="chat-arrow">→</span>
+                        <span class="chat-to"><%= chat.to %></span>
+                    </div>
+                    <div class="bubble-wrap bubble-right">
+                        <div class="msg-box"><%= chat.msg %></div>
+                    </div>
+                    <p class="chat-time">
+                        <%= chat.created_at.toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) %>
+                    </p>
+                    <div class="chat-actions">
+                        <form method="GET" action="/chats/<%=chat._id%>/edit">
+                            <button class="edit-chat-btn">Edit</button>
+                        </form>
+                        <form method="post" action="/chats/<%=chat._id%>?_method=DELETE">
+                            <button class="delete-btn" onclick="return confirm('Delete this message? This cannot be undone.')">Delete message</button>
+                        </form>
+                    </div>
+                </div>  
+            <% } %>
+        </div>
+    <% } %>
+
+<%- include('includes/footer') %>
