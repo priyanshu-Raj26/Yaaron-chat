@@ -1,0 +1,43 @@
+<%- include('includes/header', { title: 'New Chat — Yaaron' }) %>
+
+    <a href="/chats" class="back-link">← Back to chats</a>
+    <h3>New message</h3>
+    <form method="POST" action="/chats">
+      <input type="text" name="from" id="from" oninput="checkForm()" placeholder="Your name" />
+      <br /><br />
+      <textarea
+        name="msg"
+        id="msg"
+        rows="8"
+        cols="25"
+        maxlength="100"
+        placeholder="Type your message..."
+        oninput="updateCount(); checkForm()"
+      ></textarea>
+      <p class="char-count"><span id="char-num">0</span> / 100</p>
+
+      <script>
+        function updateCount() {
+          const len = document.getElementById("msg").value.length;
+          const el  = document.getElementById("char-num");
+          el.textContent = len;
+          el.style.color = len > 80 ? "#ef4444" : "#6b7280";
+        }
+      </script>
+
+      <input type="text" name="to" id="to" oninput="checkForm()" placeholder="Send to (username)" />
+      <br /><br />
+      <button id="submit-btn" class="new-chat-btn" disabled>Send Message</button>
+
+      <script>
+        function checkForm() {
+          const from = document.getElementById("from").value.trim();
+          const msg  = document.getElementById("msg").value.trim();
+          const to   = document.getElementById("to").value.trim();
+          document.getElementById("submit-btn").disabled = !(from && msg && to);
+        }
+      </script>
+
+    </form>
+
+  <%- include('includes/footer') %>

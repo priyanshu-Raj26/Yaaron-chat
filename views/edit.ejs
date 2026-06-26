@@ -1,0 +1,25 @@
+<%- include('includes/header', { title: 'Edit Chat — Yaaron' }) %>
+
+    <a href="/chats" class="back-link">← Back to chats</a>
+    <h2>Editing <%= chat.from %>'s message</h2>
+    <p>
+      This chat was sent from <b> <%= chat.from %></b> / To: <b> <%= chat.to %></b>
+    </p>
+    <form method="post" action="/chats/<%= chat._id %>?_method=PUT">
+      <textarea name="msg" id="msg" rows="8" cols="25" maxlength="100"  oninput="updateCount()"><%= chat.msg %></textarea>
+      <p class="char-count"><span id="char-num">0</span> / 100</p>
+
+      <script>
+        function updateCount() {
+          const len = document.getElementById("msg").value.length;
+          const el  = document.getElementById("char-num");
+          el.textContent = len;
+          el.style.color = len > 80 ? "#ef4444" : "#6b7280";
+        }
+      </script>
+
+      <br /><br />
+      <button class="new-chat-btn">Save changes</button>
+    </form>
+
+<%- include('includes/footer') %>
