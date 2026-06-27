@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- background rounded square -->
+  <rect width="64" height="64" rx="14" fill="#128C7E"/>
+
+  <!-- top-left green bubble (sent message) -->
+  <rect x="8" y="10" width="36" height="26" rx="7" fill="#25D366"/>
+  <polygon points="12,36 8,44 20,36" fill="#25D366"/>
+
+  <!-- bottom-right white bubble (received message) with YC -->
+  <rect x="20" y="28" width="36" height="26" rx="7" fill="#ffffff"/>
+  <polygon points="52,54 56,62 44,54" fill="#ffffff"/>
+  <text x="38" y="47" text-anchor="middle"
+    font-family="Arial,sans-serif"
+    font-weight="700"
+    font-size="13"
+    fill="#128C7E">YC</text>
+</svg>
